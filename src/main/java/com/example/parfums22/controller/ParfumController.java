@@ -1,5 +1,6 @@
 package com.example.parfums22.controllers;
 
+import com.example.parfums22.entities.Genre;
 import com.example.parfums22.entities.Parfum;
 import com.example.parfums22.service.ParfumService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,36 +40,42 @@ public class ParfumController {
         return "ListeParfum"; // le template Thymeleaf
     }
 
-    // Formulaire d'ajout
     @RequestMapping("/showCreate")
     public String showCreate(ModelMap modelMap) {
+        List<Genre> genres = parfumService.getAllGenres();
         modelMap.addAttribute("parfum", new Parfum());
         modelMap.addAttribute("mode", "new");
+        modelMap.addAttribute("genres", genres);
+        modelMap.addAttribute("page", 0);
+        modelMap.addAttribute("size", 2);
         return "formParfum";
     }
-
-    // Enregistrement
     @RequestMapping("/saveParfum")
-    public String saveParfum(@Valid Parfum parfum, BindingResult bindingResult,
-                             @RequestParam(name="page", defaultValue="0") int page,
-                             @RequestParam(name="size", defaultValue="2") int size) {
+    public String saveParfum(
+            @Valid Parfum parfum,
+            BindingResult bindingResult,
+            @RequestParam(name = "page", defaultValue = "0") int page,
+            @RequestParam(name = "size", defaultValue = "2") int size) {
+
         int currentPage;
         boolean isNew = false;
 
-        if(bindingResult.hasErrors()) return "formParfum";
+        if (bindingResult.hasErrors())
+            return "formParfum";
 
-        if(parfum.getId() == null) isNew = true;
+        if (parfum.getId() == null)
+            isNew = true;
 
         parfumService.saveParfum(parfum);
 
-        if(isNew) {
+        if (isNew) {
             Page<Parfum> parfums = parfumService.getAllParfumsParPage(page, size);
             currentPage = parfums.getTotalPages() - 1;
         } else {
             currentPage = page;
         }
-
         return "redirect:/parfums/Liste?page=" + currentPage + "&size=" + size;
+
     }
 
     // Suppression
@@ -92,18 +99,21 @@ public class ParfumController {
     // Formulaire de modification
     @RequestMapping("/modifierParfum")
     public String editerParfum(@RequestParam("id") Long id,
-                               ModelMap modelMap,
                                @RequestParam(name="page", defaultValue="0") int page,
-                               @RequestParam(name="size", defaultValue="2") int size) {
+                               @RequestParam(name="size", defaultValue="2") int size,
+                               ModelMap modelMap) {
         Parfum p = parfumService.getParfum(id);
-        modelMap.addAttribute("mode", "edit");
+        List<Genre> genres = parfumService.getAllGenres();
+
         modelMap.addAttribute("parfum", p);
+        modelMap.addAttribute("mode", "edit");
+        modelMap.addAttribute("genres", genres);
         modelMap.addAttribute("page", page);
         modelMap.addAttribute("size", size);
+
         return "formParfum";
     }
 
-    // Mise à jour
     @RequestMapping("/updateParfum")
     public String updateParfum(@ModelAttribute("parfum") Parfum parfum,
                                ModelMap modelMap) {

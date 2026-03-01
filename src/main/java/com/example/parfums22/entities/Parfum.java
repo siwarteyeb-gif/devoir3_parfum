@@ -1,6 +1,9 @@
 package com.example.parfums22.entities;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
 import java.time.LocalDate;
 
 @Entity
@@ -10,11 +13,18 @@ public class Parfum {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
+    @NotNull
+    @Size(min = 4,max = 15)
     private String marqueParfum;
+    @NotNull
+    @Size (min = 4,max = 15)
     private String nomParfum;
+    @Min(value = 10)
+    @Max(value = 10000)
     private double prixParfum;
     private String contenanceParfum;
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
+    @PastOrPresent
     private LocalDate dateCreation;
 
     // ✅ Relation ManyToOne vers Genre

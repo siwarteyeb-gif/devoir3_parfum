@@ -37,6 +37,7 @@
                 <th>Prix (DT)</th>
                 <th>Contenance</th>
                 <th>Date Création</th>
+                <th>Genre</th>
                 <th>Actions</th>
             </tr>
             </thead>
@@ -48,9 +49,15 @@
                 <td th:text="${p.prixParfum}"></td>
                 <td th:text="${p.contenanceParfum}"></td>
                 <td th:text="${p.dateCreation}"></td>
+                <td th:if="${p.genre != null}" th:text="${p.genre.nomGen}"></td>
+                <td th:if="${p.genre == null}" th:text="'Pas de Genre'"></td>
                 <td>
-                    <a th:href="@{/parfums/modifierParfum(id=${p.id}, page=${currentPage}, size=${size})}"
-                       class="btn btn-sm btn-primary">Modifier</a>
+
+                    <a class="btn btn-success"
+                       th:href="@{/parfums/modifierParfum(id=${p.id},page=${currentPage},size=${size})}">
+                       Modifier
+                    </a>
+
                     <a th:href="@{/parfums/supprimerParfum(id=${p.id}, page=${currentPage}, size=${size})}"
                        class="btn btn-sm btn-danger"
                        onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce parfum ?');">
@@ -63,7 +70,9 @@
 
         <!-- Bouton Ajouter -->
         <div class="mb-3">
-            <a th:href="@{/parfums/showCreate}" class="btn btn-success">Ajouter un Parfum</a>
+            <a th:href="@{/parfums/showCreate}" class="btn btn-success">
+                Ajouter un Parfum
+            </a>
         </div>
 
         <!-- Pagination -->

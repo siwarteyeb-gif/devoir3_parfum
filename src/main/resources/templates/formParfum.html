@@ -1,68 +1,111 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
-    <title>Gestion des Parfums</title>
-    <link rel="stylesheet" type="text/css" href="webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
-</head>
+    <meta charset="utf-8">
+    <title>Ajout Parfum</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <style>
+        /* Header style comme liste parfum */
+        .card-header {
+            background-color: #343a40;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* Formulaire spacing */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            margin-top: 10px;
+        }
+
+        /* Error messages */
+        .text-danger {
+            font-size: 0.9rem;
+            margin-top: 3px;
+            display: block;
+        }
+
+        /* Card layout */
+        .card {
+            max-width: 600px;
+            margin: 0 auto; /* centrer */
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
 <body>
+<div th:replace="template"></div>
+
 <div class="container mt-5">
-
     <div class="card">
-        <div class="card-header" th:if="${mode=='new'}">Ajout d'un Parfum</div>
-        <div class="card-header" th:if="${mode=='edit'}">Modification d'un Parfum</div>
+        <div class="card-header" th:if="${mode=='new'}"> Ajout des Produits </div>
+        <div class="card-header" th:if="${mode=='edit'}">Modification des Produits </div>        <div class="card-body">
 
-        <div class="card-body">
-            <form th:action="@{saveParfum}" method="post" th:object="${parfum}">
-
-                <input type="hidden" name="page" th:value="${page}" />
+        <form th:action="@{/parfums/saveParfum}" method="post" th:object="${parfum}">
+            <input type="hidden" th:field="*{id}" />
+        <input type="hidden" name="page" th:value="${page}" />
                 <input type="hidden" name="size" th:value="${size}" />
-
-                <!-- ID Parfum (caché) -->
-                <input type="hidden" name="id" th:value="${parfum.id}" />
-
-                <!-- Nom -->
                 <div class="form-group">
-                    <label>Nom du Parfum :</label>
-                    <input type="text" name="nom" class="form-control" th:value="${parfum.nom}" />
-                    <span th:errors="*{nom}" class="text-danger"></span>
+                    <label class="control-label">Marque :</label>
+                    <input type="text" th:field="*{marqueParfum}" class="form-control"/>
+                    <span th:errors="*{marqueParfum}" class="text-danger"></span>
                 </div>
 
-                <!-- Marque -->
                 <div class="form-group">
-                    <label>Marque :</label>
-                    <input type="text" name="marque" class="form-control" th:value="${parfum.marque}" />
-                    <span th:errors="*{marque}" class="text-danger"></span>
+                    <label class="control-label">Nom Parfum :</label>
+                    <input type="text" th:field="*{nomParfum}" class="form-control"/>
+                    <span th:errors="*{nomParfum}" class="text-danger"></span>
                 </div>
 
-                <!-- Prix -->
                 <div class="form-group">
-                    <label>Prix :</label>
-                    <input type="number" name="prix" class="form-control" th:value="${parfum.prix}" />
-                    <span th:errors="*{prix}" class="text-danger"></span>
+                    <label class="control-label">Prix :</label>
+                    <input type="number" step="0.01" th:field="*{prixParfum}" class="form-control"/>
+                    <span th:errors="*{prixParfum}" class="text-danger"></span>
                 </div>
 
-                <!-- Date de création -->
                 <div class="form-group">
-                    <label>Date de création :</label>
-                    <input type="date" name="dateCreation" class="form-control" th:value="${parfum.dateCreation}" />
-                    <span th:errors="*{dateCreation}" class="text-danger"></span>
+                    <label class="control-label">Contenance :</label>
+                    <input type="text" th:field="*{contenanceParfum}" class="form-control"/>
+                    <span th:errors="*{contenanceParfum}" class="text-danger"></span>
                 </div>
 
-                <!-- Catégorie -->
                 <div class="form-group">
-                    <label>Catégorie :</label>
-                    <select name="categorie.idCat" class="form-control" th:field="*{categorie.idCat}">
-                        <option th:each="c : ${categories}" th:value="${c.idCat}" th:text="${c.nomCat}"
-                                th:selected="${parfum.categorie != null} ? ${c.idCat} == ${parfum.categorie.idCat} : false">
+                    <label class="control-label">Date création :</label>
+                    <input type="date" th:field="*{dateCreation}" class="form-control"/>
+                    <span th:errors="*{dateCreation}" class="text-danger"></span></div>
+                    <!-- Selecteur Genre -->
+                <div class="form-group">
+                    <label class="control-label">Genre :</label>
+
+                    <select name="genre" class="form-control"
+                            th:if="${parfum.genre != null}">
+                        <option th:each="g : ${genres}"
+                                th:value="${g.idGen}"
+                                th:text="${g.nomGen}"
+                                th:selected="${g.idGen == parfum.genre.idGen}">
+                        </option>
+                    </select>
+
+                    <select name="genre" class="form-control"
+                            th:if="${parfum.genre == null}">
+                        <option value="">-- Choisir un genre --</option>
+                        <option th:each="g : ${genres}"
+                                th:value="${g.idGen}"
+                                th:text="${g.nomGen}">
                         </option>
                     </select>
                 </div>
 
-                <button type="submit" class="btn btn-primary">Valider</button>
-            </form>
+            <button type="submit" class="btn btn-primary" th:text="${mode=='new'} ? 'Ajouter' : 'Modifier'">
+        </form>
+
         </div>
     </div>
 </div>
+
 </body>
 </html>

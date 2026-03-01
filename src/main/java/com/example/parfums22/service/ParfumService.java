@@ -21,5 +21,6 @@ public interface ParfumService {
     List<Parfum> findByGenreIdGen(int id);
     List<Parfum> findByOrderByNomParfumAsc();
     List<Parfum> trierParfumsNomsPrix();
+    List<Genre> getAllGenres();
 }
 

@@ -2,6 +2,7 @@ package com.example.parfums22.service;
 
 import com.example.parfums22.entities.Genre;
 import com.example.parfums22.entities.Parfum;
+import com.example.parfums22.repository.GenreRepository;
 import com.example.parfums22.repository.ParfumRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -13,6 +14,8 @@ import java.util.List;
 public class ParfumServiceImpl implements ParfumService{
     @Autowired
     ParfumRepository parfumRepository;
+    @Autowired
+    private GenreRepository genreRepository;
     @Override
     public Parfum saveParfum(Parfum p) {
         return parfumRepository.save(p);
@@ -81,5 +84,10 @@ public class ParfumServiceImpl implements ParfumService{
     public List<Parfum> trierParfumsNomsPrix() {
         return parfumRepository.trierParfumsNomsPrix();
     }
+    @Override
+    public List<Genre> getAllGenres() {
+        return genreRepository.findAll();
+    }
+
 }
 

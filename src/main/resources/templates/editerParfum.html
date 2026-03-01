@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8">
+    <title>Modifier Parfum</title>
+    <link rel="stylesheet" type="text/css" href="/webjars/bootstrap/4.3.1/css/bootstrap.min.css" />
+    <style>
+        .card-header {
+            background-color: #343a40;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+        }
+        .text-danger {
+            font-size: 0.9rem;
+            margin-top: 3px;
+            display: block;
+        }
+        .card {
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .btn-primary {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div th:replace="template"></div>
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-header">
+            Modifier Parfum
+        </div>
+        <div class="card-body">
+            <form th:action="@{/parfums/saveParfum}" method="post" th:object="${parfum}">
+
+                <!-- Champ caché pour l'ID -->
+                <input type="hidden" th:field="*{id}" />
+
+                <div class="form-group">
+                    <label class="control-label">Marque :</label>
+                    <input type="text" th:field="*{marqueParfum}" class="form-control"/>
+                    <span th:errors="*{marqueParfum}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Nom Parfum :</label>
+                    <input type="text" th:field="*{nomParfum}" class="form-control"/>
+                    <span th:errors="*{nomParfum}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Prix :</label>
+                    <input type="number" step="0.01" th:field="*{prixParfum}" class="form-control"/>
+                    <span th:errors="*{prixParfum}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Contenance :</label>
+                    <input type="text" th:field="*{contenanceParfum}" class="form-control"/>
+                    <span th:errors="*{contenanceParfum}" class="text-danger"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="control-label">Date création :</label>
+                    <input type="date" th:field="*{dateCreation}" class="form-control"/>
+                    <span th:errors="*{dateCreation}" class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Valider</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
